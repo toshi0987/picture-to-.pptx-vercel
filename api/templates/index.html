@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+    <html lang="ja">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>picture to .pptx 画像から.pptxを生成</title>
+        <link rel="icon" type="image/x-icon" href="https://qiita-image-store.s3.ap-northeast-1.amazonaws.com/0/3163462/9edb1122-b4cb-4901-be33-6dd699c0350d.png" />
+        <script src="https://cdn.tailwindcss.com"></script>
+        <style>
+            body { font-family: 'Inter', sans-serif; background-color: #f4f7f9; }
+            .card { box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.06); }
+        </style>
+    </head>
+    <body class="min-h-screen flex items-center justify-center p-4">
+        <div class="card w-full max-w-lg bg-white p-8 rounded-xl border border-gray-200">
+            <h1 class="text-3xl font-extrabold text-gray-900 mb-6 text-center">
+                picture to .pptx
+            </h1>
+            <p class="text-center text-gray-500 mb-8">
+                写真をアップロードすると、1枚につき1枚のワイドスクリーン（16:9）スライドを自動生成します。<br>
+                <strong class="text-indigo-600">画像はスライド内に収まるようにアスペクト比を維持し、中央に縮小配置されます。</strong>
+            </p>
+            <form action="/" method="post" enctype="multipart/form-data" class="space-y-6">
+                <div class="upload-area border-2 border-dashed border-indigo-300 rounded-lg p-6 text-center hover:border-indigo-500 transition duration-150 ease-in-out cursor-pointer">
+                    <label for="photos" class="block text-sm font-medium text-gray-700 mb-2">
+                        画像ファイルを選択
+                    </label>
+                    <input
+                        type="file"
+                        name="photos"
+                        id="photos"
+                        multiple
+                        accept=".png, .jpg, .jpeg, .bmp, .gif"
+                        required
+                        class="block w-full text-sm text-gray-500
+                               file:mr-4 file:py-2 file:px-4
+                               file:rounded-full file:border-0
+                               file:text-sm file:font-semibold
+                               file:bg-indigo-50 file:text-indigo-700
+                               hover:file:bg-indigo-100"
+                    >
+                    <p class="mt-2 text-xs text-gray-500">
+                        PNG, JPG, JPEG, BMP, GIFに加え、<strong class="text-indigo-600">iPhoneなどで使われるHEIC/HEIF形式</strong>にも対応しました。（HEIC/HEIFは内部でJPEGに変換されます）複数選択可能です。
+                    </p>
+                </div>
+                <button
+                    type="submit"
+                    class="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg
+                           shadow-sm text-lg font-medium text-white bg-indigo-600
+                           hover:bg-indigo-700 focus:outline-none focus:ring-2
+                           focus:ring-offset-2 focus:ring-indigo-500 transition duration-150 ease-in-out"
+                >
+                    .pptxファイルを生成してダウンロード
+                </button>
+            </form>
+            <div class="mt-8 pt-6 border-t border-gray-200 text-sm text-gray-500 text-center">
+                <p>このアプリケーションには、PythonとFlask, python-pptx, Pillow, <strong class="text-indigo-600">pillow-heif</strong>を用いています。</p>
+            </div>
+        </div>
+    </body>
+    </html>

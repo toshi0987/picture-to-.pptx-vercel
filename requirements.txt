@@ -1,0 +1,9 @@
+Flask
+Gunicorn
+requests
+pandas
+gspread
+oauth2client
+python-pptx
+Pillow
+pillow_heif
